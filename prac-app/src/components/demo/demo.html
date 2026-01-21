@@ -1,0 +1,23 @@
+  <!-- <div>
+    <label class="px-3 mb-10">Enter the name:</label>
+    <input class="border 2px solid black px-3 mt-10" [(ngModel)]="name"   type="text" name="username" id="username" placeholder="enter name">
+    <p>{{name}}</p>
+  </div> -->
+  <div class="px-3 mb-10">
+
+  <button (click)="show()" class="text-black bg-green-700 m-4 p-3 rounded-4xl">Show</button>
+  <button (click)="hide()" class="text-black bg-red-700 m-4 p-3 rounded-4xl">Hide</button>
+  <button [disabled]="isDisable" (click)="show()">Disabled</button>
+
+
+  @if (isShow) {
+    @for (student of students; track $index) {
+      <p class="px-4 flex wrap cols">Name: {{ student.name }}</p>
+      <p class="px-4 flex wrap cols">Dept: {{ student.dept }}</p>
+      <p class="px-4 flex wrap cols">Roll: {{ student.roll }}</p>
+      <p class="px-4 flex wrap cols">Semester: {{ student.semister }}</p>
+    }
+  } @else {
+    <p class="m-4 p-4 bg-gray-400 w-100">Hidden details</p>
+  }
+</div>
